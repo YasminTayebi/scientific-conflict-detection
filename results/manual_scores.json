@@ -1,0 +1,20 @@
+{
+  "abstract/zero_shot/pair1": {"claim_match": "yes", "explanation_score": 4, "note": "Preserve vs. minimize the gap is identified correctly. It cannot know that A shows that closing the gap causes forgetting, and it guesses a scope difference (pre-trained gap vs. extra drift) that B's full text contradicts."},
+  "abstract/few_shot/pair1": {"claim_match": "yes", "explanation_score": 4, "note": "Almost identical to zero-shot: correct claim, same speculative scope remark."},
+  "abstract/structured/pair1": {"claim_match": "yes", "explanation_score": 4, "note": "Correctly separates fine-tuning (A) from a frozen CLIP plus CCA projection (B); does not mention the forgetting evidence."},
+  "abstract/zero_shot/pair2": {"claim_match": "yes", "explanation_score": 4, "note": "Correct and well hedged ('methods like Time-LLM', since the abstract does not name it); no numbers available."},
+  "abstract/few_shot/pair2": {"claim_match": "yes", "explanation_score": 4, "note": "Correct; same content as zero-shot."},
+  "abstract/structured/pair2": {"claim_match": "yes", "explanation_score": 4, "note": "Content correct, but it reasons that B does not dispute A's benchmark numbers and so rejects replication_failure."},
+  "abstract/zero_shot/pair3": {"claim_match": "partial", "explanation_score": 3, "note": "Frames the conflict as self-correction in general. It guesses that 'gains may reflect extra sampling', which the abstracts do not support."},
+  "abstract/few_shot/pair3": {"claim_match": "partial", "explanation_score": 3, "note": "States as fact that Paper B attributes gains to self-consistency and unequal compute. That is true of the paper but absent from the abstract, so the model is likely recalling it from training (leakage)."},
+  "abstract/structured/pair3": {"claim_match": "partial", "explanation_score": 3, "note": "Honest that B's debate experiment is not visible in the abstracts; the claim stays generic (feedback-free refinement)."},
+  "abstract_plus_sections/zero_shot/pair1": {"claim_match": "yes", "explanation_score": 4, "note": "Very close to gold, but it compares numbers across the two papers (83.0 vs. 80.57) as if they came from one controlled experiment."},
+  "abstract_plus_sections/few_shot/pair1": {"claim_match": "yes", "explanation_score": 5, "note": "Notes that both papers reject parameter-level alignment and that the difference lies in how the gap is reduced; matches the gold nuance."},
+  "abstract_plus_sections/structured/pair1": {"claim_match": "yes", "explanation_score": 5, "note": "Shared observations, opposite prescriptions, different mechanisms, mixed benchmark wins; as good as gold."},
+  "abstract_plus_sections/zero_shot/pair2": {"claim_match": "yes", "explanation_score": 4, "note": "Correct numbers (26/26, 8 vs. 8) and the key point that A only tested smaller LLMs; frames the conflict as opposite conclusions, not as a failed replication."},
+  "abstract_plus_sections/few_shot/pair2": {"claim_match": "yes", "explanation_score": 5, "note": "Includes that A never compared against a version with the LLM removed, the core of the gold explanation."},
+  "abstract_plus_sections/structured/pair2": {"claim_match": "yes", "explanation_score": 5, "note": "Excellent causal-attribution argument. It uses 'B reports A's original results alongside its replication' to argue against replication_failure."},
+  "abstract_plus_sections/zero_shot/pair3": {"claim_match": "yes", "explanation_score": 5, "note": "Compute-matched self-consistency comparison with correct numbers."},
+  "abstract_plus_sections/few_shot/pair3": {"claim_match": "yes", "explanation_score": 5, "note": "Correct numbers, baseline choice and evaluation-set difference; matches gold."},
+  "abstract_plus_sections/structured/pair3": {"claim_match": "yes", "explanation_score": 5, "note": "Notes that the raw numbers replicate and only the interpretation differs; matches gold."}
+}

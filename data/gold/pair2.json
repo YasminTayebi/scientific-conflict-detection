@@ -1,0 +1,23 @@
+{
+  "pair_id": "tayebi-pair2",
+  "domain": "computer science (machine learning / time-series forecasting)",
+  "paper_a": {
+    "title": "Time-LLM: Time Series Forecasting by Reprogramming Large Language Models",
+    "authors": "Ming Jin, Shiyu Wang, Lintao Ma, Zhixuan Chu, James Y. Zhang, Xiaoming Shi, Pin-Yu Chen, Yuxuan Liang, Yuan-Fang Li, Shirui Pan, Qingsong Wen",
+    "year": 2024,
+    "venue": "ICLR 2024",
+    "doi_or_url": "https://arxiv.org/abs/2310.01728"
+  },
+  "paper_b": {
+    "title": "Are Language Models Actually Useful for Time Series Forecasting?",
+    "authors": "Mingtian Tan, Mike A. Merrill, Vinayak Gupta, Tim Althoff, Thomas Hartvigsen",
+    "year": 2024,
+    "venue": "NeurIPS 2024",
+    "doi_or_url": "https://arxiv.org/abs/2406.16964"
+  },
+  "conflicting_claim": "A frozen pre-trained LLM (Llama-7B in Time-LLM), reprogrammed for time series, improves forecasting accuracy over specialized models, including in few-shot settings.",
+  "conflict_type": "replication_failure",
+  "evidence_a": "Sec. 4.1, Tab. 1: Time-LLM outperforms baselines on long-term forecasting, with average gains of 12% over GPT4TS and 20% over TimesNet. Sec. 4.3, Tab. 3-4: it 'remarkably excels' in 10% and 5% few-shot forecasting, which the authors attribute to 'knowledge activation' in the LLM. Sec. 4.5, Tab. 6: full Llama-7B beats its 8-layer variant by 14.5% MSE. The paper never ablates the LLM away for accuracy; 'w/o LLM' (D.3, Tab. 7) appears only in the efficiency analysis.",
+  "evidence_b": "Sec. 4.1, Table 3: re-running Time-LLM with the authors' code and swapping the LLM for nothing (w/o LLM), one attention layer (LLM2Attn) or one transformer block (LLM2Trsf) matches or beats Time-LLM in 26/26 dataset-metric cases (13 datasets, MAE and MSE). Sec. 4.5, Table 7: in 10% few-shot, Time-LLM with LLaMA and without the LLM each win in 8 cases. Sec. 4.2, Table 4: Time-LLM has 6642M parameters and trains for 3003 minutes on Weather, versus 0.245M parameters and about 2 minutes for the ablations.",
+  "explanation": "Time-LLM attributes its forecasting and few-shot gains to knowledge carried by the frozen LLM backbone, but it never tests the model with the LLM removed. Tan et al. re-run Time-LLM on the same datasets and splits and show that deleting the LLM or replacing it with a single attention layer gives equal or better accuracy in every case, with no few-shot benefit. The gains therefore appear to come from the patching and reprogramming input pipeline, not from the language model. This makes Tan et al. a failed replication of the specific claim that the LLM component causes the improvement."
+}

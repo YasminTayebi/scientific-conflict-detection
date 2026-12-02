@@ -1,0 +1,23 @@
+{
+  "pair_id": "tayebi-pair3",
+  "domain": "computer science (natural language processing / LLM reasoning)",
+  "paper_a": {
+    "title": "Improving Factuality and Reasoning in Language Models through Multiagent Debate",
+    "authors": "Yilun Du, Shuang Li, Antonio Torralba, Joshua B. Tenenbaum, Igor Mordatch",
+    "year": 2024,
+    "venue": "ICML 2024",
+    "doi_or_url": "https://arxiv.org/abs/2305.14325"
+  },
+  "paper_b": {
+    "title": "Large Language Models Cannot Self-Correct Reasoning Yet",
+    "authors": "Jie Huang, Xinyun Chen, Swaroop Mishra, Huaixiu Steven Zheng, Adams Wei Yu, Xinying Song, Denny Zhou",
+    "year": 2024,
+    "venue": "ICLR 2024",
+    "doi_or_url": "https://arxiv.org/abs/2310.01798"
+  },
+  "conflicting_claim": "Multi-agent debate, where several LLM instances critique each other's answers over rounds, genuinely improves LLM reasoning (e.g., GSM8K math) beyond what simply sampling and aggregating multiple answers achieves.",
+  "conflict_type": "methodological_disagreement",
+  "evidence_a": "Sec. 3.1, Table 1 (gpt-3.5-turbo, 3 agents, 2 rounds, 100 GSM8K problems): debate reaches 85.0% on GSM8K versus 77.0% for a single agent and 81.0% for majority vote over 3 agents; on arithmetic it reaches 81.8% versus 67.0% and 69.0%. The authors conclude that debate 'gives a substantial boost in reasoning'.",
+  "evidence_b": "Sec. 4, Table 7 (Du et al.'s exact prompts, gpt-3.5-turbo-0301, full GSM8K test set): debate round 1 (6 responses) 83.2% versus self-consistency with 6 responses 85.3%; debate round 2 (9 responses) 83.0% versus self-consistency with 9 responses 88.2%. Debate is only slightly better than self-consistency with 3 responses (82.5%). Sec. 3, Tables 3-4: intrinsic self-correction without external feedback lowers accuracy.",
+  "explanation": "Both papers find that debate beats single-agent prompting, so the disagreement is about what the gain means, not about its existence. Du et al. compare debate only with a 3-response majority vote, although debate generates 6-9 responses. Huang et al. replicate the setup with a compute-matched baseline and find that plain self-consistency with the same number of responses beats debate. They conclude that the improvement comes from aggregating multiple samples, not from agents critiquing and correcting each other's reasoning. The conflicting conclusions therefore stem from the choice of baseline (equal agents versus equal generations) and the evaluation scale (100 problems versus the full test set)."
+}

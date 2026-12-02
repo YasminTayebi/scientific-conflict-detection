@@ -1,0 +1,23 @@
+{
+  "pair_id": "tayebi-pair1",
+  "domain": "computer science (computer vision / continual learning)",
+  "paper_a": {
+    "title": "Mind the Gap: Preserving and Compensating for the Modality Gap in CLIP-Based Continual Learning",
+    "authors": "Linlan Huang, Xusheng Cao, Haori Lu, Yifan Meng, Fei Yang, Xialei Liu",
+    "year": 2025,
+    "venue": "ICCV 2025",
+    "doi_or_url": "https://arxiv.org/abs/2507.09118"
+  },
+  "paper_b": {
+    "title": "Subspace Alignment for CLIP-based Continual Learning via Canonical Correlation Analysis",
+    "authors": "Huan Zhang, Shuyu Dong, Yujin Zheng, Dingwen Wang, Shenghua Fan, Fan Lyu",
+    "year": 2026,
+    "venue": "CVPR 2026",
+    "doi_or_url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Zhang_Subspace_Alignment_for_CLIP-based_Continual_Learning_via_Canonical_Correlation_Analysis_CVPR_2026_paper.pdf"
+  },
+  "conflicting_claim": "Reducing the distance between CLIP's image and text features (the modality gap) during class-incremental learning improves performance. Paper B says yes and minimizes the distance; Paper A says the pre-trained gap should be preserved because closing it causes forgetting.",
+  "conflict_type": "contradictory_results",
+  "evidence_a": "Sec. 2.3 and Sec. 4.1, Fig. 2: naive fine-tuning widens the gap and causes forgetting, and adding an explicit image-text alignment loss narrows the gap but 'disrupts pre-trained knowledge, leading to forgetting' (ImageNet-R). Sec. 4.2: training is stopped once the gap deviates by more than alpha = 10% from its pre-trained value. Table 1: MG-CLIP (gap preserved, no replay, ViT-B/16, 10 tasks) reaches 80.57 Last on CIFAR-100 and 82.67 Last on ImageNet-R.",
+  "evidence_b": "Sec. 4.1, Fig. 3: visual drift exceeds textual drift ('Asymmetric Drift'), and the rising visual-textual distance dist(t) tracks falling accuracy. Sec. 4.2 and 5.3, Fig. 5: a closed-form CCA projection learned from accumulated covariances 'reduces the initial modality gap' and gives lower distance and higher accuracy than fine-tuning or frozen Continual-CLIP. Table 1 (10 tasks, exemplar-free): 83.0 Last on CIFAR-100 and 81.3 Last on ImageNet-R.",
+  "explanation": "Both papers agree that naive fine-tuning widens the image-text distance and hurts accuracy, but they prescribe opposite remedies. Paper A treats the pre-trained modality gap as a marker of retained CLIP knowledge: it keeps the gap stable and reports that closing it with an alignment loss causes forgetting. Paper B treats the same distance as misalignment and minimizes it in a shared CCA subspace, reporting state-of-the-art results. Part of the disagreement is methodological, because A closes the gap by updating CLIP's weights while B uses a post-hoc projection with CLIP frozen after the first task. B's Table 1 also does not include MG-CLIP, so the two sets of numbers come from separate setups."
+}
