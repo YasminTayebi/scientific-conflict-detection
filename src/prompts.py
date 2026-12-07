@@ -32,11 +32,15 @@ _OUTPUT_SPEC = """Return exactly one JSON object with these keys:
 
 
 def render_papers(pair: dict, context: str) -> str:
-    """Format the two papers. ``context`` is 'abstract' or 'abstract_plus_sections'."""
+    """Format the two papers. ``context`` is 'abstract', 'abstract_plus_sections' or 'full_paper'."""
     parts = []
     for label, key in (("A", "paper_a"), ("B", "paper_b")):
         paper = pair[key]
-        text = f"=== PAPER {label} ===\nTitle: {paper['title']}\nAbstract: {paper['abstract']}"
+        text = f"=== PAPER {label} ===\nTitle: {paper['title']}\n"
+        if context == "full_paper":
+            text += f"Full text:\n{paper['full_text']}"
+        else:
+            text += f"Abstract: {paper['abstract']}"
         if context == "abstract_plus_sections":
             text += f"\nExcerpts from the main text:\n{paper['key_sections']}"
         parts.append(text + f"\n=== END OF PAPER {label} ===")

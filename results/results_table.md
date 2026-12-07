@@ -18,6 +18,15 @@
 | abstract_plus_sections | zero_shot | pair1 | contradictory_results | methodological_disagreement | ✗ | yes | 4 |
 | abstract_plus_sections | zero_shot | pair2 | replication_failure | contradictory_results | ✗ | yes | 4 |
 | abstract_plus_sections | zero_shot | pair3 | methodological_disagreement | methodological_disagreement | ✓ | yes | 5 |
+| full_paper | few_shot | pair1 | contradictory_results | methodological_disagreement | ✗ | yes | 5 |
+| full_paper | few_shot | pair2 | replication_failure | contradictory_results | ✗ | yes | 5 |
+| full_paper | few_shot | pair3 | methodological_disagreement | methodological_disagreement | ✓ | yes | 5 |
+| full_paper | structured | pair1 | contradictory_results | methodological_disagreement | ✗ | yes | 5 |
+| full_paper | structured | pair2 | replication_failure | methodological_disagreement | ✗ | yes | 5 |
+| full_paper | structured | pair3 | methodological_disagreement | methodological_disagreement | ✓ | yes | 5 |
+| full_paper | zero_shot | pair1 | contradictory_results | methodological_disagreement | ✗ | yes | 5 |
+| full_paper | zero_shot | pair2 | replication_failure | contradictory_results | ✗ | yes | 5 |
+| full_paper | zero_shot | pair3 | methodological_disagreement | methodological_disagreement | ✓ | yes | 5 |
 
 | Context | Strategy | Type accuracy | Claim score | Mean explanation |
 |---|---|---|---|---|
@@ -27,3 +36,6 @@
 | abstract_plus_sections | few_shot | 1/3 | 3.0/3 | 5.00 |
 | abstract_plus_sections | structured | 1/3 | 3.0/3 | 5.00 |
 | abstract_plus_sections | zero_shot | 1/3 | 3.0/3 | 4.33 |
+| full_paper | few_shot | 1/3 | 3.0/3 | 5.00 |
+| full_paper | structured | 1/3 | 3.0/3 | 5.00 |
+| full_paper | zero_shot | 1/3 | 3.0/3 | 5.00 |

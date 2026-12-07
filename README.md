@@ -23,25 +23,31 @@ data/gold/pairN.json      gold labels (the reference answers, in the assignment'
 data/inputs/pairN.json    text given to the model: title, abstract, key result excerpts
 src/prompts.py            the three prompting strategies
 src/llm.py                LLM client (Anthropic SDK or Claude Code CLI)
+src/fetch_papers.py       downloads the papers and extracts their full text to data/papers/ (not committed)
 src/run.py                runs strategies x pairs x contexts and writes outputs/
 src/evaluate.py           compares outputs with gold labels and builds results/
 outputs/<context>/<strategy>/pairN.json   model outputs (prompt, raw reply, parsed JSON)
 results/manual_scores.json  manual claim / explanation scores
 results/results_table.md    final comparison table
-report/report.md, report.pdf  the report (max. 2 pages)
 ```
 
 ## Experimental design
 
 * **Strategies:** `zero_shot` (direct instruction), `few_shot` (one invented worked example from psychology),
   `structured` (the model first fills in claims, evidence, setup differences and their relationship, then answers).
-* **Input contexts:** `abstract` (title + abstract only) and `abstract_plus_sections` (adds short verbatim
-  excerpts of each paper's key results section). The paper texts are identical across strategies.
+* **Input contexts:** `abstract` (title + abstract only), `abstract_plus_sections` (adds short verbatim
+  excerpts of each paper's key results section) and `full_paper` (the full text of both papers, used for the
+  results table in the report). The paper texts are identical across strategies.
 * **Model:** `claude-opus-5-5` (default settings; the API no longer accepts `temperature` on this model).
 
 ## How to run
 
-Python 3.10+; no packages are needed for the Claude CLI backend.
+Python 3.10+; no packages are needed for the Claude CLI backend. The `full_paper` context also needs `curl` and
+`pdftotext` (poppler), and the papers have to be downloaded once:
+
+```bash
+python -m src.fetch_papers
+```
 
 ```bash
 # Backend 1: Claude Code CLI (used for the submitted outputs). Needs `claude` on PATH or CLAUDE_BIN set.
@@ -54,6 +60,7 @@ python -m src.run --backend anthropic
 
 # Subsets / other models
 python -m src.run --pairs pair1 --strategies zero_shot few_shot --contexts abstract
+python -m src.run --contexts full_paper
 python -m src.run --model claude-sonnet-5-5
 
 # Evaluation: builds results/results.csv and results/results_table.md

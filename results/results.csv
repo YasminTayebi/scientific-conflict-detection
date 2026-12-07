@@ -17,3 +17,12 @@ pair3,abstract_plus_sections,structured,methodological_disagreement,methodologic
 pair1,abstract_plus_sections,zero_shot,contradictory_results,methodological_disagreement,False,yes,4,"Very close to gold, but it compares numbers across the two papers (83.0 vs. 80.57) as if they came from one controlled experiment."
 pair2,abstract_plus_sections,zero_shot,replication_failure,contradictory_results,False,yes,4,"Correct numbers (26/26, 8 vs. 8) and the key point that A only tested smaller LLMs; frames the conflict as opposite conclusions, not as a failed replication."
 pair3,abstract_plus_sections,zero_shot,methodological_disagreement,methodological_disagreement,True,yes,5,Compute-matched self-consistency comparison with correct numbers.
+pair1,full_paper,few_shot,contradictory_results,methodological_disagreement,False,yes,5,"Preserve vs. minimize, plus the gold nuance that A changes CLIP's weights while B projects frozen features."
+pair2,full_paper,few_shot,replication_failure,contradictory_results,False,yes,5,"26/26, 8 vs. 8 and the point that A reports no accuracy without the LLM; matches gold."
+pair3,full_paper,few_shot,methodological_disagreement,methodological_disagreement,True,yes,5,Response-matched self-consistency with correct numbers and the 100 vs. full test set difference; matches gold.
+pair1,full_paper,structured,contradictory_results,methodological_disagreement,False,yes,5,"Preserve vs. minimize, plus the gold nuance that A changes CLIP's weights while B projects frozen features."
+pair2,full_paper,structured,replication_failure,methodological_disagreement,False,yes,5,"26/26, 8 vs. 8 and the point that A reports no accuracy without the LLM; matches gold."
+pair3,full_paper,structured,methodological_disagreement,methodological_disagreement,True,yes,5,Response-matched self-consistency with correct numbers and the 100 vs. full test set difference; matches gold.
+pair1,full_paper,zero_shot,contradictory_results,methodological_disagreement,False,yes,5,"Preserve vs. minimize, plus the gold nuance that A changes CLIP's weights while B projects frozen features."
+pair2,full_paper,zero_shot,replication_failure,contradictory_results,False,yes,5,"26/26, 8 vs. 8 and the point that A reports no accuracy without the LLM; matches gold."
+pair3,full_paper,zero_shot,methodological_disagreement,methodological_disagreement,True,yes,5,Response-matched self-consistency with correct numbers and the 100 vs. full test set difference; matches gold.

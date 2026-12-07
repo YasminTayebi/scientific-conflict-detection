@@ -16,5 +16,14 @@
   "abstract_plus_sections/structured/pair2": {"claim_match": "yes", "explanation_score": 5, "note": "Excellent causal-attribution argument. It uses 'B reports A's original results alongside its replication' to argue against replication_failure."},
   "abstract_plus_sections/zero_shot/pair3": {"claim_match": "yes", "explanation_score": 5, "note": "Compute-matched self-consistency comparison with correct numbers."},
   "abstract_plus_sections/few_shot/pair3": {"claim_match": "yes", "explanation_score": 5, "note": "Correct numbers, baseline choice and evaluation-set difference; matches gold."},
-  "abstract_plus_sections/structured/pair3": {"claim_match": "yes", "explanation_score": 5, "note": "Notes that the raw numbers replicate and only the interpretation differs; matches gold."}
+  "abstract_plus_sections/structured/pair3": {"claim_match": "yes", "explanation_score": 5, "note": "Notes that the raw numbers replicate and only the interpretation differs; matches gold."},
+  "full_paper/zero_shot/pair1": {"claim_match": "yes", "explanation_score": 5, "note": "Preserve vs. minimize, plus the gold nuance that A changes CLIP's weights while B projects frozen features."},
+  "full_paper/zero_shot/pair2": {"claim_match": "yes", "explanation_score": 5, "note": "26/26, 8 vs. 8 and the point that A reports no accuracy without the LLM; matches gold."},
+  "full_paper/zero_shot/pair3": {"claim_match": "yes", "explanation_score": 5, "note": "Response-matched self-consistency with correct numbers and the 100 vs. full test set difference; matches gold."},
+  "full_paper/few_shot/pair1": {"claim_match": "yes", "explanation_score": 5, "note": "Preserve vs. minimize, plus the gold nuance that A changes CLIP's weights while B projects frozen features."},
+  "full_paper/few_shot/pair2": {"claim_match": "yes", "explanation_score": 5, "note": "26/26, 8 vs. 8 and the point that A reports no accuracy without the LLM; matches gold."},
+  "full_paper/few_shot/pair3": {"claim_match": "yes", "explanation_score": 5, "note": "Response-matched self-consistency with correct numbers and the 100 vs. full test set difference; matches gold."},
+  "full_paper/structured/pair1": {"claim_match": "yes", "explanation_score": 5, "note": "Preserve vs. minimize, plus the gold nuance that A changes CLIP's weights while B projects frozen features."},
+  "full_paper/structured/pair2": {"claim_match": "yes", "explanation_score": 5, "note": "26/26, 8 vs. 8 and the point that A reports no accuracy without the LLM; matches gold."},
+  "full_paper/structured/pair3": {"claim_match": "yes", "explanation_score": 5, "note": "Response-matched self-consistency with correct numbers and the 100 vs. full test set difference; matches gold."}
 }

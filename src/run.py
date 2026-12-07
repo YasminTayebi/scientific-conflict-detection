@@ -23,7 +23,8 @@ from .prompts import CONFLICT_TYPES, STRATEGIES, SYSTEM_PROMPT, render_papers
 ROOT = Path(__file__).resolve().parent.parent
 INPUT_DIR = ROOT / "data" / "inputs"
 OUTPUT_DIR = ROOT / "outputs"
-CONTEXTS = ("abstract", "abstract_plus_sections")
+PAPER_DIR = ROOT / "data" / "papers"
+CONTEXTS = ("abstract", "abstract_plus_sections", "full_paper")
 REQUIRED_KEYS = ("conflicting_claim", "conflict_type", "explanation")
 
 
@@ -41,6 +42,11 @@ def parse_json_reply(text: str) -> dict:
 
 def run_one(pair: dict, strategy: str, context: str, model: str, backend: str) -> dict:
     prompt = STRATEGIES[strategy](render_papers(pair, context))
+    saved_prompt = prompt
+    if context == "full_paper":  # do not republish the complete papers in outputs/
+        for key in ("paper_a", "paper_b"):
+            text = pair[key]["full_text"]
+            saved_prompt = saved_prompt.replace(text, f"[full text of {key}, {len(text.split())} words]")
     started = time.time()
     raw = complete(SYSTEM_PROMPT, prompt, model=model, backend=backend)
     record = {
@@ -51,7 +57,7 @@ def run_one(pair: dict, strategy: str, context: str, model: str, backend: str) -
         "backend": backend,
         "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "latency_s": round(time.time() - started, 1),
-        "prompt": prompt,
+        "prompt": saved_prompt,
         "raw_response": raw,
     }
     try:
@@ -94,6 +100,9 @@ def main() -> None:
                     print(f"skip  {out_path.relative_to(ROOT)}")
                     continue
                 pair = json.loads(pair_file.read_text())
+                if context == "full_paper":
+                    for key in ("paper_a", "paper_b"):
+                        pair[key]["full_text"] = (PAPER_DIR / f"{pair_file.stem}_{key}.txt").read_text()
                 record = run_one(pair, strategy, context, args.model, backend)
                 out_path.parent.mkdir(parents=True, exist_ok=True)
                 out_path.write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n")
